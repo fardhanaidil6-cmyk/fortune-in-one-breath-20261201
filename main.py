@@ -19,8 +19,10 @@ def main():
     assert 1 <= len(text) <= 80, f"line is {len(text)} chars, must be 1-80"
     assert text.strip(), "line must not be only whitespace"
     # Self-check: one sentence, about attention/screens in 2026, counsel.
+    # Revised: also forbid a second sentence hiding after the em-dash turn.
     assert text.count(".") == 1 and text.endswith("."), "must be one sentence"
     assert "attention" in text and "feed" in text, "must speak to 2026 screens"
+    assert "spend it where it grows" in text, "must end on generous counsel"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as f:
